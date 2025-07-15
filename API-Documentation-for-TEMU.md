@@ -20,7 +20,7 @@ The following is a sample API request using cURL in PHP.
 <?php
 $curl_handle = curl_init();
 // For Direct Link Access use below commented link
-curl_setopt($curl_handle, CURLOPT_URL, 'https://merchantapistaging.leopardscourier.com/api/trackBookedPacket/?api_key=XXXX&api_password=XXXX&track_numbers=XXXXXXXX'); // For Get Direct Link
+curl_setopt($curl_handle, CURLOPT_URL, 'https://merchantapistaging.leopardscourier.com/api/temu/trackBookedPacket/?api_key=XXXX&api_password=XXXX&track_numbers=XXXXXXXX'); // For Get Direct Link
 curl_setopt($curl_handle, CURLOPT_URL, 'https://merchantapistaging.leopardscourier.com/api/trackBookedPacket/format/json/'); // Write here or Production Link
 curl_setopt($curl_handle, CURLOPT_RETURNTRANSFER, 1);
 curl_setopt($curl_handle, CURLOPT_POST, 1);
@@ -270,14 +270,14 @@ This resource will be used to book single packet.
 
 ### Staging Links:
 ```
-https://merchantapistaging.leopardscourier.com/api/temu/bookPacket/format/xml/ For 'XML' format
-https://merchantapistaging.leopardscourier.com/api/temu/bookPacket/format/json/ For 'JSON' format
+https://merchantapistaging.leopardscourier.com/api/bookPacket/temu/format/xml/ For 'XML' format
+https://merchantapistaging.leopardscourier.com/api/bookPacket/temu/format/json/ For 'JSON' format
 ```
 
 ### Production Links:
 ```
-https://merchantapi.leopardscourier.com/api/temu/bookPacket/format/xml/ For 'XML' format
-https://merchantapi.leopardscourier.com/api/temu/bookPacket/format/json/ For 'JSON' format
+https://merchantapi.leopardscourier.com/api/bookPacket/temu/format/xml/ For 'XML' format
+https://merchantapi.leopardscourier.com/api/bookPacket/temu/format/json/ For 'JSON' format
 ```
 ## API REQUEST:
 The following is a sample API request using cURL in PHP. 
