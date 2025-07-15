@@ -305,11 +305,12 @@ curl_setopt_array($curl, array(
     "origin_city": 'string', // 'self' or complete city name like 'Karachi'
     "destination_city": 'string', // 'self' or complete city name like 'Karachi'
     "shipment_type": 'string', // Optional Field (You can keep it empty so it will pick default value i.e. "overnight"), Type Shipment type name here 
-    "shipment_name_eng": 'string', // 'self' or 'Type any other Name here' 
+    "shipment_id": int, // it must be zero or a specific shipper ID
+    "shipper_name": 'string', // 'self' or 'Type any other Name here'. Max 50 characters allowed
     "shipment_email": 'string', // Params: 'self' or 'Type any other Email here'
     "shipment_phone": 'string', // Params: 'self' or 'Type any other Phone Number here', 
     "shipment_address": 'string', // Params: 'self' or 'Type any other Address here'
-    "consignment_name_eng": 'string', // Type Consignee Name here 
+    "consignee_name": 'string', // Type Consignee Name here 
     "consignment_email": 'string', // Optional Field (You can keep it empty), Type Consignee Email here 
     "consignment_phone": 'string', // Type Consignee Phone Number here 
     "consignment_address": 'string', // Optional Field (You can keep it empty), Type Consignee Second Phone Number here 
