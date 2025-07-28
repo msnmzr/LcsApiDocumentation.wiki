@@ -313,7 +313,7 @@ curl_setopt_array($curl, array(
     "consignee_name": 'string', // Type Consignee Name here 
     "consignment_email": 'string', // Optional Field (You can keep it empty), Type Consignee Email here 
     "consignment_phone": 'string', // Type Consignee Phone Number here 
-    "consignment_address": 'string', // Optional Field (You can keep it empty), Type Consignee Second Phone Number here 
+    "consignment_address": 'string', // Type Consignee Address here 
     "special_instructions": 'string', // Type any instruction here regarding booked packet 
     "return_address": 'string', // Optional Field (You can keep it empty) - If 'return_address' is empty, then the address of shipper will be added as return address
     "return_city" : 'string', // Optional Field (You can keep it empty) - If 'return_city' is empty, then shipper's origin city will be return city 
