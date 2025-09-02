@@ -24,7 +24,7 @@ https://mrm.leopardscourier.com/api/
 - Password: test
 ---
 ## Get Cities
-#### Method: POST
+#### Method: GET
 #### Description:
 This resource retrieves the city list.
 #### Production Link:
