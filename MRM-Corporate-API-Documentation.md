@@ -22,9 +22,9 @@ Our APIs are secured using signature-based authentication with temporary access 
 ### Description:
 This endpoint is used to authenticate a user and obtain an access token for subsequent API requests. It requires the user's API key and password to be sent in the request body. The API token will be valid for the next 1 hour.
 ### Request
-* #### Method: POST
-* #### URL: `https://mrm.leopardscourier.com/api/client/getToken`
-* #### Request Body: The request body must be in JSON format and include the following parameters:
+* **Method: POST**
+* **URL:** `https://mrm.leopardscourier.com/api/client/getToken`
+* **Request Body:** The request body must be in JSON format and include the following parameters:
     `api_key (string)`: The API key associated with the user account.
 
     `api_password (string)`: The password corresponding to the user account.
