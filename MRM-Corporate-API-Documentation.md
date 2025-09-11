@@ -157,12 +157,7 @@ This endpoint is used to create batch bookings for shipments. It allows users to
 ### Request
 * **Method: POST**
 * **URL:** `https://mrm.leopardscourier.com/api/client/batch_booking_api`
-* **Request Body:** The request body must be in JSON format and include the following parameters:
-
-    `track_number`: The unique identifier for the book packet that you wish to track. This parameter is required to fetch the tracking information.
-
-### Request Body
-The request body must be a JSON object containing an array of packets. Each packet should include the following parameters:
+* **Request Body:** The request body must be a JSON object containing an array of packets. Each packet should include the following parameters:
 reference_no (integer): A unique identifier for the booking.
 * `customer_name (string)`: The name of the customer making the booking.
 * `product_name (string)`: The name of the product being shipped.
@@ -183,6 +178,7 @@ reference_no (integer): A unique identifier for the booking.
 * `shipment_type_id (integer)`: The identifier for the type of shipment.
 
 
+### Request Body
 ```
 {
   "username": "test",
