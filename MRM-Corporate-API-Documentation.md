@@ -25,6 +25,7 @@ This endpoint is used to authenticate a user and obtain an access token for subs
 * **Method: POST**
 * **URL:** `https://mrm.leopardscourier.com/api/client/getToken`
 * **Request Body:** The request body must be in JSON format and include the following parameters:
+
     `api_key (string)`: The API key associated with the user account.
 
     `api_password (string)`: The password corresponding to the user account.
@@ -63,30 +64,36 @@ Upon a successful request, the server responds with a status code of 200 and a J
 
 ---
 ## Get Cities
-#### Method: GET
 #### Description:
-This resource retrieves the city list.
-#### Production Link:
-```
-https://mrm.leopardscourier.com/api/new_mrm/city
-```
-#### Sample JSON Request:
-```
-{
-  "username": "test",
-  "password": "test"
-}
-```
+This endpoint retrieves city information from the MRM (Mail Room Management) system. It requires an authentication token in the request headers, passed as `Authorization: Bearer {token}`.
+### Request
+* **Method: GET**
+* **URL:** `https://mrm.leopardscourier.com/api/client/city_list`
+
 #### Sample Response:
 ```
-{
-  "00000": "GPO",
-  "00001": "ABBOTABAD",
-  "00002": "KARACHI",
-  "00003": "LAHORE",
-  "00004": "ISLAMABAD"
-}
+[
+    {
+        "id": 1310,
+        "label": "AADHA"
+    },
+    {
+        "id": 505,
+        "label": "AADHI KOT"
+    },
+    {
+        "id": 1174,
+        "label": "ABBASPUR  (A.K)"
+    },
+    {
+        "id": 1,
+        "label": "ABBOTABAD"
+    }
+]
 ```
+### Notes
+* Ensure that the Authorization token is valid to avoid authentication errors.
+* This endpoint may return different status codes based on the request outcome, such as `200 OK` for a successful request or `401 Unauthorized` for failed authentication.
 ---
 ## Track Booked Packet  
 #### Method: GET
