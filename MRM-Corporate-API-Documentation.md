@@ -256,7 +256,10 @@ This endpoint is designed to process load sheet data by accepting a POST request
 {
   "cour_id": "00215",
   "cour_name": "Jhon Doe",
-  "cn_numbers": ["KI480000040"]
+  "cn_numbers": [
+        "KI480000040",
+        "KI480000090"
+  ]
 }
 ```
 #### Example Response:
