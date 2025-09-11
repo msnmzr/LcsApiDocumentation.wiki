@@ -18,6 +18,8 @@ https://mrm.leopardscourier.com/api/client/
 #### Description:
 Our APIs are secured using signature-based authentication with temporary access tokens. To interact with the APIs, you must first obtain a token by submitting your API credentials.
 
+Each API requires an authentication token in the request headers, passed as `Authorization: Bearer {token}`.
+
 ## Get Authentication Token
 ### Description:
 This endpoint is used to authenticate a user and obtain an access token for subsequent API requests. It requires the user's API key and password to be sent in the request body. The API token will be valid for the next 1 hour.
@@ -65,7 +67,7 @@ Upon a successful request, the server responds with a status code of 200 and a J
 ---
 ## Get Cities
 #### Description:
-This endpoint retrieves city information from the MRM (Mail Room Management) system. It requires an authentication token in the request headers, passed as `Authorization: Bearer {token}`.
+This endpoint retrieves city information from the MRM (Mail Room Management) system.
 ### Request
 * **Method: GET**
 * **URL:** `https://mrm.leopardscourier.com/api/client/city_list`
@@ -96,76 +98,91 @@ This endpoint retrieves city information from the MRM (Mail Room Management) sys
 * This endpoint may return different status codes based on the request outcome, such as `200 OK` for a successful request or `401 Unauthorized` for failed authentication.
 ---
 ## Track Booked Packet  
-#### Method: GET
 #### Description:
-This resource is used to track a packet.  
-#### Production Link:
-```
-https://mrm.leopardscourier.com/api/trackBookPacket
-```
-#### Sample Request (PHP cURL)
-```
-<?php
+This endpoint allows users to track the status of a book packet using a unique identifier. It retrieves the current status and relevant details of the specified book packet.
+### Request
+* **Method: POST**
+* **URL:** `https://mrm.leopardscourier.com/api/client/trackBookPacket`
+* **Request Body:** The request body must be in JSON format and include the following parameters:
 
-$curl = curl_init();
-curl_setopt_array($curl, [
-    CURLOPT_URL => 'https://mrm.leopardscourier.com/api/trackBookPacket',
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_CUSTOMREQUEST => 'GET',
-    CURLOPT_POSTFIELDS =>'{
-        "username": "test",
-        "password": "test",
-        "track_number": ["KI480000001","KI480000002"]
-    }',
-    CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
-]);
-$response = curl_exec($curl);
+    `track_number`: The unique identifier for the book packet that you wish to track. This parameter is required to fetch the tracking information.
 
-?>
-```
-#### Sample JSON Request:
+### Request Body
 ```
 {
-  "username": "test",
-  "password": "test",
-  "track_number": ["KI480000001", "KI480000002"]
+  "track_number": [
+        "KI480000001", 
+        "KI480000002"
+    ]
 }
 ```
 #### Sample Response:
 ```
 {
-  "status": 0,
-  "message": "Successfully...!",
+  "status": 1,
+  "message": "",
   "data": [
     {
       "booking_details": {
-        "Customer_name": "TEST",
+        "Tracking_Number": "KI480000001",
         "Reference_No": "123456789",
-        "Booking_Date": "2025-02-13",
+        "Booking_Date": "2025-02-09",
         "Destination": "KARACHI"
+        "Tracking_Details": [
+            {
+                "Activity_Date": "2025-02-10 18:10:53",
+                "Status": "AR",
+                "Description": "Arrived at Station"
+            },
+            {
+                "Activity_Date": "2025-02-11 10:12:23",
+                "Status": "AC",
+                "Description": "Assign to Courier"
+            },
+            {
+                "Activity_Date": "2025-02-11 14:50:41",
+                "Status": "DV",
+                "Description": "Delivered"
+            }
+        ]
       },
-      "Tracking_Details": [
-        {
-          "Cn_Number": "KI480000001",
-          "Activity_Date": "2025-02-11",
-          "Status": "AC",
-          "Description": "Assign to Courier"
-        }
-      ]
     }
   ]
 }
 ```
 ---
-## Book Packet
-### Method: POST
+## Book Packets
 #### Description:
-This resource is used to book a packet.
-#### Production Link:
-```
-https://mrm.leopardscourier.com/api/batch_booking_api
-```
-#### Sample JSON Request:
+This endpoint is used to create batch bookings for shipments. It allows users to submit maximum 250 shipment bookings in a single API call, streamlining the booking process for logistics and shipping operations.
+### Request
+* **Method: POST**
+* **URL:** `https://mrm.leopardscourier.com/api/client/batch_booking_api`
+* **Request Body:** The request body must be in JSON format and include the following parameters:
+
+    `track_number`: The unique identifier for the book packet that you wish to track. This parameter is required to fetch the tracking information.
+
+### Request Body
+The request body must be a JSON object containing an array of packets. Each packet should include the following parameters:
+reference_no (integer): A unique identifier for the booking.
+* `customer_name (string)`: The name of the customer making the booking.
+* `product_name (string)`: The name of the product being shipped.
+* `address (string)`: The address from which the product will be shipped.
+* `dest_city_id (string)`: The identifier for the destination city.
+* `station_id (string)`: The identifier for the station handling the shipment.
+* `booking_type (string)`: The type of booking (e.g., GENERAL).
+* `pcs (string)`: The number of pieces being shipped.
+* `weight (string)`: The total weight of the shipment.
+* `cell1 (string)`: A contact cell number for the customer.
+* `email (string)`: The email address of the customer.
+* `contact_no (string)`: A contact number for the customer.
+* `client_id (string)`: The identifier for the client making the booking.
+* `cour_id (string)`: The identifier for the courier service.
+* `insurance (integer)`: Indicates whether insurance is included (0 for no, 1 for yes).
+* `shipper_name (string)`: The name of the shipper.
+* `shipper_phone (string)`: The phone number of the shipper.
+* `shipment_type_id (integer)`: The identifier for the type of shipment.
+
+
 ```
 {
   "username": "test",
