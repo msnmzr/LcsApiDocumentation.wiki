@@ -4,9 +4,10 @@
 ## Table of Contents  
 - [Base URL](#base-url)  
 - [Authentication](#authentication)  
+- [POST Get Authentication Token](#get-authentication-token)
 - [POST Get Cities](#get-cities)  
 - [GET Track Booked Packet](#track-booked-packet)  
-- [POST Book Packet](#book-packet)  
+- [POST Book Packet](#book-packets)  
 - [POST Generate Loadsheet](#generate-loadsheet)  
 ---
 ## Base URL  
