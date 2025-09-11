@@ -167,22 +167,39 @@ This endpoint is used to create batch bookings for shipments. It allows users to
 * **Method: POST**
 * **URL:** `https://mrm.leopardscourier.com/api/client/batch_booking_api`
 * **Request Body:** The request body must be a JSON object containing an array of packets. Each packet should include the following parameters:
+   
    `reference_no (integer)`: A unique identifier for the booking.
+   
    `customer_name (string)`: The name of the customer making the booking.
+   
    `product_name (string)`: The name of the product being shipped.
+   
    `address (string)`: The address from which the product will be shipped.
+   
    `dest_city_id (string)`: The identifier for the destination city.
+   
    `station_id (string)`: The identifier for the station handling the shipment.
+   
    `booking_type (string)`: The type of booking (e.g., GENERAL).
+   
    `pcs (string)`: The number of pieces being shipped.
+   
    `weight (string)`: The total weight of the shipment.
+   
    `cell1 (string)`: A contact cell number for the customer.
+   
    `email (string)`: The email address of the customer.
+   
    `contact_no (string)`: A contact number for the customer.
+   
    `client_id (string)`: The identifier for the client making the booking.
+   
    `insurance (integer)`: Indicates whether insurance is included (0 for no, 1 for yes).
+   
    `shipper_name (string)`: The name of the shipper.
+   
    `shipper_phone (string)`: The phone number of the shipper.
+   
    `shipment_type_id (integer)`: The identifier for the type of shipment.
 
 
