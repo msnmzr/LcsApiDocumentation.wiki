@@ -7,21 +7,60 @@
 - [POST Get Cities](#get-cities)  
 - [GET Track Booked Packet](#track-booked-packet)  
 - [POST Book Packet](#book-packet)  
-- [POST Bulk Book a Packet](#bulk-book-packet)  
 - [POST Generate Loadsheet](#generate-loadsheet)  
 ---
 ## Base URL  
 ```
-https://mrm.leopardscourier.com/api/
+https://mrm.leopardscourier.com/api/client/
 ```
 ---
-## Authentication  
-- **GET requests**: Use `username` and `password` as URL parameters.  
-- **POST requests**: Include `username` and `password` in the request body.  
-- Merchants can get these keys by logging into the MRM portal.  
-#### Example credentials:
-- Username: test
-- Password: test
+## Authentication
+#### Description:
+Our APIs are secured using signature-based authentication with temporary access tokens. To interact with the APIs, you must first obtain a token by submitting your API credentials.
+
+## Get Authentication Token
+### Description:
+This endpoint is used to authenticate a user and obtain an access token for subsequent API requests. It requires the user's API key and password to be sent in the request body. The API token will be valid for the next 1 hour.
+### Request
+* #### Method: POST
+* #### URL: `https://mrm.leopardscourier.com/api/client/getToken`
+* #### Request Body: The request body must be in JSON format and include the following parameters:
+    `api_key (string)`: The API key associated with the user account.
+
+    `api_password (string)`: The password corresponding to the user account.
+
+### Request Body
+```
+{
+  "api_key": "your_api_key_here",
+  "api_password": "your_api_password_here"
+}
+```
+### Response
+Upon a successful request, the server responds with a status code of 200 and a JSON object containing the following fields:
+
+* `status (integer)`: Indicates the status of the request (0 for success).
+* `message (string)`: A message providing additional information about the request.
+* `access_token (string)`: The token that can be used for authenticating subsequent API requests.
+* `token_type (string)`: The type of the access token.
+* `user (object)`: Contains user-related information, including:
+  * `User_Id (integer)`: Unique identifier for the user.
+  * `username (string)`: The username of the user.
+  * `password (string)`: The user's password (may be masked).
+  * `User_Type (string)`: The type of user.
+  * `Role_Id (integer)`: Identifier for the user's role.
+  * `Default_City_Id (integer)`: Identifier for the user's default city.
+  * `First_Name (string)`: The user's first name.
+  * `Last_Name (string)`: The user's last name.
+  * `Email (string)`: The user's email address.
+  * `Phone (string)`: The user's phone number.
+  * `Mobile (string)`: The user's mobile number.
+  * Additional fields for various points of contact and user details.
+
+### Notes
+* Ensure that the API key and password are kept secure and not exposed in client-side code.
+* The access token returned can be used for subsequent requests to access protected resources.
+
 ---
 ## Get Cities
 #### Method: GET
