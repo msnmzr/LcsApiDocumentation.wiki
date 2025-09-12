@@ -47,20 +47,16 @@ Upon a successful request, the server responds with a status code of 200 and a J
 * `message (string)`: A message providing additional information about the request.
 * `access_token (string)`: The token that can be used for authenticating subsequent API requests.
 * `token_type (string)`: The type of the access token.
-* `user (object)`: Contains user-related information, including:
-  * `User_Id (integer)`: Unique identifier for the user.
-  * `username (string)`: The username of the user.
-  * `password (string)`: The user's password (may be masked).
-  * `User_Type (string)`: The type of user.
-  * `Role_Id (integer)`: Identifier for the user's role.
-  * `Default_City_Id (integer)`: Identifier for the user's default city.
-  * `First_Name (string)`: The user's first name.
-  * `Last_Name (string)`: The user's last name.
-  * `Email (string)`: The user's email address.
-  * `Phone (string)`: The user's phone number.
-  * `Mobile (string)`: The user's mobile number.
-  * Additional fields for various points of contact and user details.
 
+#### Example Response:
+```
+{
+  "status": 1,
+  "message": "success",
+  "access_token ": "{token}",
+  "token_type": "Bearer"
+}
+```
 ### Notes
 * Ensure that the API key and password are kept secure and not exposed in client-side code.
 * The access token returned can be used for subsequent requests to access protected resources.
