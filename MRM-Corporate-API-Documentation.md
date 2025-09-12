@@ -179,7 +179,7 @@ This endpoint is used to create batch bookings for shipments. It allows users to
    
    `dest_city_id (string)`: The identifier for the destination city.
    
-   `station_id (string)`: The identifier for the station handling the shipment.
+   `origin_city_id (string)`: The identifier for the station handling the shipment.
    
    `booking_type (string)`: The type of booking (e.g., GENERAL).
    
@@ -214,7 +214,7 @@ This endpoint is used to create batch bookings for shipments. It allows users to
       "product_name": "TEST PRODUCT",
       "address": "TEST ADDRESS",
       "dest_city_id": "00592",
-      "station_id": "00592",
+      "origin_city_id": "00592",
       "booking_type": "GENERAL",
       "pcs": "1",
       "weight": "250",
