@@ -189,8 +189,6 @@ This endpoint is used to create batch bookings for shipments. It allows users to
    
    `contact_no (string)`: A contact number for the customer.
    
-   `client_id (string)`: The identifier for the client making the booking.
-   
    `insurance (integer)`: Indicates whether insurance is included (0 for no, 1 for yes).
    
    `shipper_name (string)`: The name of the shipper.
@@ -217,7 +215,6 @@ This endpoint is used to create batch bookings for shipments. It allows users to
       "cell1": "03451234567",
       "email": "test@gmail.com",
       "contact_no": "03451234567",
-      "client_id": "012345",
       "insurance": 0,
       "shipper_name": "ABC Shipper",
       "shipper_phone": "03451234567",
