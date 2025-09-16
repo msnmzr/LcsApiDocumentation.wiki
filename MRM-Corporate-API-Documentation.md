@@ -195,6 +195,8 @@ This endpoint is used to create batch bookings for shipments. It allows users to
    
    `shipper_phone (string)`: The phone number of the shipper.
    
+   `shipper_address (string)`: The address of the shipper.
+   
    `shipment_type_id (integer)`: The identifier for the type of shipment.
 
 
@@ -218,6 +220,7 @@ This endpoint is used to create batch bookings for shipments. It allows users to
       "insurance": 0,
       "shipper_name": "ABC Shipper",
       "shipper_phone": "03451234567",
+      "shipper_address": "Suit # 123, ABC street PECHS block 6",
       "shipment_type_id": "1"
     }
   ]
