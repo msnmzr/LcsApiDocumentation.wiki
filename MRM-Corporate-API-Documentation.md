@@ -290,11 +290,11 @@ This endpoint is designed to process load sheet data by accepting a POST request
 * **URL:** `https://mrm.leopardscourier.com/api/client/generate_loadsheet`
 * **Request Body:** The request body must be in JSON format and include the following parameters:
 
-    `cour_id (string)`: The unique identifier for the courier.
+    `cour_id (string, required)`: The unique identifier for the courier.
 
-    `cour_name (string)`: The name of the courier.
+    `cour_name (string, required)`: The name of the courier.
 
-    `cn_numbers (array of strings)`: A list of consignment numbers associated with the courier.
+    `cn_numbers (array of strings, required)`: A list of consignment numbers associated with the courier.
 
 #### Example JSON Request:
 ```
