@@ -165,51 +165,100 @@ This endpoint is used to create batch bookings for shipments. It allows users to
 * **URL:** `https://mrm.leopardscourier.com/api/client/batch_booking_api`
 * **Request Body:** The request body must be a JSON object containing an array of packets. Each packet should include the following parameters:
    
-   `reference_no (integer)`: A unique identifier for the booking.
-   
-   `customer_name (string)`: The name of the customer making the booking.
-   
-   `product_name (string)`: The name of the product being shipped.
-   
-   `address (string)`: The address from which the product will be shipped.
-   
-   `dest_city_id (string)`: The identifier for the destination city.
-   
-   `origin_city_id (string)`: The identifier for the station handling the shipment.
-   
-   `booking_type (string)`: The type of booking (e.g., GENERAL).
-   
-   `pcs (string)`: The number of pieces being shipped.
-   
-   `weight (string)`: The total weight of the shipment.
-   
-   `cell1 (string)`: A contact cell number for the customer.
-   
-   `email (string)`: The email address of the customer.
-   
-   `contact_no (string)`: A contact number for the customer.
-   
-   `insurance (integer)`: Indicates whether insurance is included (0 for no, 1 for yes).
-   
-   `shipper_name (string)`: The name of the shipper.
-   
-   `shipper_phone (string)`: The phone number of the shipper.
-   
-   `shipper_address (string)`: The address of the shipper.
-   
-   `shipment_type_id (integer)`: The identifier for the type of shipment.
+   `reference_no (string, optional)`: A unique identifier for the booking. Example: "10DT0000001"
 
+   `customer_name (string, required)`: The receiver’s name for the shipment. Example: "TEST CUSTOMER - Mohsin"
+
+   `product_name (string, optional)`: The name of the product being shipped. Example: "TEST PRODUCT"
+
+   `address (string, required)`: The receiver’s address where the shipment will be delivered. Example: "TEST ADDRESS"
+
+   `dest_city_id (string, required)`: The identifier for the destination city. Example: "00592"
+
+   `origin_city_id (string, required)`: The identifier for the origin station handling the shipment. Example: "00592"
+
+   `booking_type (string, required)`: The type of booking. Example: "GENERAL"
+
+   `pcs (string, required)`: The number of pieces being shipped. Example: "1"
+
+   `weight (string, required)`: The total weight of the shipment (in grams). Example: "250"
+
+   `cell1 (string, required)`: The receiver’s primary contact cell number. Example: "03422162944"
+
+   `email (string, required)`: The receiver’s email address. Example: "test@gmail.com"
+
+   `contact_no (string, required)`: An alternate contact number for the receiver. Example: "03422162944"
+
+   `insurance (integer, optional)`: Indicates whether insurance is included (0 for no, 1 for yes). Example: 0
+
+   `shipper_name (string, required)`: The name of the shipper/sender. Example: "GERRYS INTERNATIONAL EXPRESS (PRIVATE) LIMITED"
+
+   `shipper_phone (string, required)`: The phone number of the shipper/sender. Example: "11445552266"
+
+   `shipper_address (string, required)`: The address of the shipper/sender. Example: "TESTING ADDRESS"
+
+   `shipment_type_id (string, required)`: The identifier for the type of shipment. Example: "1"
+
+   `client_id (string, required)`: The identifier for the client account. Example: "999998"
 
 ### Example Request Body
 ```
 {
+
   "packets": [
     {
+
       "reference_no": 1425520,
+      "client_id": 110074,
       "customer_name": "TEST CUSTOMER",
       "product_name": "TEST PRODUCT",
       "address": "TEST ADDRESS",
-      "dest_city_id": "00592",
+      "dest_city_id": "00486",
+      "origin_city_id": "00592",
+      "booking_type": "GENERAL",
+      "pcs": "1",
+      "weight": "2500",
+      "cell1": "031223222555",
+      "email": "test@gmail.com",
+      "contact_no": "03321212321",
+      "cour_id": "1336",
+      "insurance": 0,
+      "shipper_name": "GERRYS INTERNATIONAL EXPRESS (PRIVATE) LIMITED",
+      "shipper_phone": "11445552266",
+      "shipper_address": "GERRYS INTERNATIONAL address",
+      "booking_date": "2025-03-13",
+      "shipment_type_id": "1"
+    },
+    {
+
+      "reference_no": 1425520,
+      "client_id": 110074,
+      "customer_name": "TEST CUSTOMER",
+      "product_name": "TEST PRODUCT",
+      "address": "TEST ADDRESS",
+      "dest_city_id": "00486",
+      "origin_city_id": "00592",
+      "booking_type": "GENERAL",
+      "pcs": "1",
+      "weight": "2500",
+      "cell1": "031223222555",
+      "email": "test@gmail.com",
+      "contact_no": "03321212321",
+      "cour_id": "1336",
+      "insurance": 0,
+      "shipper_name": "GERRYS INTERNATIONAL EXPRESS (PRIVATE) LIMITED",
+      "shipper_phone": "11445552266",
+      "shipper_address": "GERRYS INTERNATIONAL address",
+      "booking_date": "2025-03-13",
+      "shipment_type_id": "1"
+    },
+    {
+      "reference_no": 1425520,
+      "client_id": 110074,
+      "customer_name": "TEST CUSTOMER",
+      "product_name": "TEST PRODUCT",
+      "address": "TEST ADDRESS",
+      "dest_city_id": "00486",
       "origin_city_id": "00592",
       "booking_type": "GENERAL",
       "pcs": "1",
@@ -220,7 +269,6 @@ This endpoint is used to create batch bookings for shipments. It allows users to
       "insurance": 0,
       "shipper_name": "ABC Shipper",
       "shipper_phone": "03451234567",
-      "shipper_address": "Suit # 123, ABC street PECHS block 6",
       "shipment_type_id": "1"
     }
   ]
