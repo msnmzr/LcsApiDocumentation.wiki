@@ -106,7 +106,7 @@ This endpoint allows users to track the status of a book packet using a unique i
 * **URL:** `https://mrm.leopardscourier.com/api/client/track_booked_packet`
 * **Request Body:** The request body must be in JSON format and include the following parameters:
 
-    `track_number`: The unique identifier for the book packet that you wish to track. This parameter is required to fetch the tracking information.
+    `track_number`: The unique identifier for the book packet that you wish to track. This parameter is required* to fetch the tracking information.
 
 ### Request Body
 ```
