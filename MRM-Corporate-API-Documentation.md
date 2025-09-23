@@ -2,6 +2,7 @@
 ---
 
 ## Table of Contents  
+- [Shipment Types](#shipment-types)
 - [Base URL](#base-url)  
 - [Authentication](#authentication)  
 - [POST Get Authentication Token](#get-authentication-token)
@@ -10,6 +11,16 @@
 - [POST Book Packet](#book-packets)  
 - [POST Generate Loadsheet](#generate-loadsheet)  
 ---
+
+## Shipment Types
+
+| System ID        | Description                  |
+|------------------|------------------------------|
+| 1                | Overnight                    |
+| 2                | Detain                       |
+| 3                | Overland                     |
+| 10               | Flyer                        |
+
 ## Base URL  
 ```
 https://mrm.leopardscourier.com/api/client/
@@ -231,7 +242,7 @@ This endpoint is used to create batch bookings for shipments. It allows users to
     },
     {
 
-      "reference_no": 1425520,
+      "reference_no": 1425521,
       "client_id": 110074,
       "customer_name": "TEST CUSTOMER",
       "product_name": "TEST PRODUCT",
@@ -253,7 +264,7 @@ This endpoint is used to create batch bookings for shipments. It allows users to
       "shipment_type_id": "1"
     },
     {
-      "reference_no": 1425520,
+      "reference_no": 1425522,
       "client_id": 110074,
       "customer_name": "TEST CUSTOMER",
       "product_name": "TEST PRODUCT",
@@ -278,7 +289,75 @@ This endpoint is used to create batch bookings for shipments. It allows users to
 ```
 {
   "status": 1,
-  "success": "success"
+  "success": "success",
+  "data": [
+    {
+      "cn_number": "KI0123456789",
+      "reference_no": 1425520,
+      "client_id": 110074,
+      "customer_name": "TEST CUSTOMER",
+      "product_name": "TEST PRODUCT",
+      "address": "TEST ADDRESS",
+      "dest_city_id": "00486",
+      "origin_city_id": "00592",
+      "booking_type": "GENERAL",
+      "pcs": "1",
+      "weight": "2500",
+      "cell1": "031223222555",
+      "email": "test@gmail.com",
+      "contact_no": "03321212321",
+      "cour_id": "1336",
+      "insurance": 0,
+      "shipper_name": "GERRYS INTERNATIONAL EXPRESS (PRIVATE) LIMITED",
+      "shipper_phone": "11445552266",
+      "shipper_address": "GERRYS INTERNATIONAL address",
+      "booking_date": "2025-03-13",
+      "shipment_type_id": "1"
+    },
+    {
+      "cn_number": "KI0123456790",
+      "reference_no": 1425521,
+      "client_id": 110074,
+      "customer_name": "TEST CUSTOMER",
+      "product_name": "TEST PRODUCT",
+      "address": "TEST ADDRESS",
+      "dest_city_id": "00486",
+      "origin_city_id": "00592",
+      "booking_type": "GENERAL",
+      "pcs": "1",
+      "weight": "2500",
+      "cell1": "031223222555",
+      "email": "test@gmail.com",
+      "contact_no": "03321212321",
+      "cour_id": "1336",
+      "insurance": 0,
+      "shipper_name": "GERRYS INTERNATIONAL EXPRESS (PRIVATE) LIMITED",
+      "shipper_phone": "11445552266",
+      "shipper_address": "GERRYS INTERNATIONAL address",
+      "booking_date": "2025-03-13",
+      "shipment_type_id": "1"
+    },
+    {
+      "cn_number": "KI0123456791",
+      "reference_no": 1425522,
+      "client_id": 110074,
+      "customer_name": "TEST CUSTOMER",
+      "product_name": "TEST PRODUCT",
+      "address": "TEST ADDRESS",
+      "dest_city_id": "00486",
+      "origin_city_id": "00592",
+      "booking_type": "GENERAL",
+      "pcs": "1",
+      "weight": "250",
+      "cell1": "03451234567",
+      "email": "test@gmail.com",
+      "contact_no": "03451234567",
+      "insurance": 0,
+      "shipper_name": "ABC Shipper",
+      "shipper_phone": "03451234567",
+      "shipment_type_id": "1"
+    }
+  ]
 }
 ```
 ---
