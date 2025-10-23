@@ -30,7 +30,6 @@ Please provide the following details:
 We will post data in JSON format:
 
 ```
-json
 {
   "data": [
     {
