@@ -1,43 +1,100 @@
-# GET & POST Track Booked Packet
+**Version:** 1.0  
+---
 
-## Description:
-This resource will be used to track packets. 
+## Table of Contents  
+- [Shipment Types](#shipment-types)
+- [Base URL](#base-url)  
+- [Authentication](#authentication)  
+- [POST Get Authentication Token](#get-authentication-token)
+- [GET Get Cities](#get-cities)  
+- [GET Track Booked Packet](#track-booked-packet)  
+- [POST Book Packet](#book-packets)  
+- [POST Generate Loadsheet](#generate-loadsheet)  
+---
 
-### Staging Links:
-```
-https://merchantapistaging.leopardscourier.com/api/temu/trackBookedPacket/format/xml/ For 'XML' format
-https://merchantapistaging.leopardscourier.com/api/temu/trackBookedPacket/format/json/ For 'JSON' format
-```
+## Shipment Types
 
-### Production Links:
-```
-https://merchantapi.leopardscourier.com/api/temu/trackBookedPacket/format/xml/ For 'XML' format
-https://merchantapi.leopardscourier.com/api/temu/trackBookedPacket/format/json/ For 'JSON' format
-```
-## API REQUEST:
-The following is a sample API request using cURL in PHP. 
-```
-<?php
-$curl_handle = curl_init();
-// For Direct Link Access use below commented link
-curl_setopt($curl_handle, CURLOPT_URL, 'https://merchantapistaging.leopardscourier.com/api/temu/trackBookedPacket/?api_key=XXXX&api_password=XXXX&track_numbers=XXXXXXXX'); // For Get Direct Link
-curl_setopt($curl_handle, CURLOPT_URL, 'https://merchantapistaging.leopardscourier.com/api/trackBookedPacket/format/json/'); // Write here or Production Link
-curl_setopt($curl_handle, CURLOPT_RETURNTRANSFER, 1);
-curl_setopt($curl_handle, CURLOPT_POST, 1);
-curl_setopt($curl_handle, CURLOPT_POSTFIELDS, json_encode(array(
-    'api_key' => 'your_api_key',
-    'api_password' => 'your_api_password',
-    'track_numbers' => 'string'
-    // E.g. 'XXYYYYYYYY' OR 'XXYYYYYYYY,XXYYYYYYYY,XXYYYYYY' 10 Digits each number
-    
-)));
-$buffer = curl_exec($curl_handle);
-curl_close($curl_handle);
-?>
+| System ID        | Description                  |
+|------------------|------------------------------|
+| 1                | Overnight                    |
+| 2                | Detain                       |
+| 3                | Overland                     |
+| 10               | Flyer                        |
 
+## Base URL 
+### For Staging
+```
+https://merchantapistaging.leopardscourier.com/api/temu/
+```
+### For Production
+```
+https://merchantapi.leopardscourier.com/api/temu/
 ```
 
-API Response
+---
+## GET & POST Track Booked Packet
+
+### Description:
+This endpoint allows users to track the status of a book packet using a unique identifier. It retrieves the current status and relevant details of the specified book packet.
+
+### REQUEST:
+* **Method: POST & GET**
+* **URL:** 
+```
+{BASE_URL}/trackBookedPacket/format/xml/ For 'XML' format
+{BASE_URL}/trackBookedPacket/format/json/ For 'JSON' format
+```
+* **Request Body:** The request body must be in JSON format and include the following parameters:
+
+    `track_number`: The unique identifier for the book packet that you wish to track. This parameter is required* to fetch the tracking information.
+
+### Request Body
+```
+{
+  "track_number": [
+        "KI480000001", 
+        "KI480000002"
+    ]
+}
+```
+### API Response:
+```
+{
+  "status": 1,
+  "message": "success",
+  "data": [
+    {
+      "booking_details": {
+        "Tracking_Number": "KI480000001",
+        "Reference_No": "123456789",
+        "Booking_Date": "2025-02-09",
+        "Destination": "KARACHI"
+        "Tracking_Details": [
+            {
+                "Activity_Date": "2025-02-10 18:10:53",
+                "Status": "AR",
+                "Description": "Arrived at Station"
+            },
+            {
+                "Activity_Date": "2025-02-11 10:12:23",
+                "Status": "AC",
+                "Description": "Assign to Courier"
+            },
+            {
+                "Activity_Date": "2025-02-11 14:50:41",
+                "Status": "DV",
+                "Description": "Delivered"
+            }
+        ]
+      },
+    }
+  ]
+}
+```
+### Notes
+* Ensure that the `track_number` is valid to receive accurate tracking information.
+* The response may vary based on the status of the book packet and the information available at the time of the request.
+
 The following is a JSON response with Error(s). 
 ```
 {
