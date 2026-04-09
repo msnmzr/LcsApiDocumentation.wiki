@@ -7,8 +7,10 @@ This Wiki serves as the **single source of truth** for developers integrating wi
 
 ## Available API Documentations
 
-- [MRM Corporate API](./MRM-Corporate-API-Documentation)  
-- [ECOM API for TEMU](./API-Documentation-for-TEMU)
+- [MRM Corporate API Documentation](./MRM-Corporate-API-Documentation)
+- [MRM Corporate PUSH API Documentation](./MRM-PUSH-API-DOCUMENTATION)  
+- [ECOM API Documentation for TEMU](./API-Documentation-for-TEMU)
+
 ---
 
 ## 🛠️ How to Use This Wiki
