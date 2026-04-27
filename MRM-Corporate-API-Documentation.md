@@ -190,7 +190,7 @@ This endpoint is used to create batch bookings for shipments. It allows users to
 
    `booking_type (string, required)`: The type of booking. Example: "GENERAL"
 
-   `pcs (string, required)`: The number of pieces being shipped. Example: "1"
+   `pcs (string, required)`: The number of pieces being shipped within the single parcel. Example: "1"
 
    `weight (string, required)`: The total weight of the shipment (in grams). Example: "250"
 
@@ -211,6 +211,10 @@ This endpoint is used to create batch bookings for shipments. It allows users to
    `shipment_type_id (string, required)`: The identifier for the type of shipment. Example: "1"
 
    `client_id (string, required)`: The identifier for the client account. Example: "999998"
+
+   `no_of_item (integer, optional)`: Number of individual items packed inside a single parcel. Example: "3"
+
+   `special_instruction (string, optional)`: Additional handling or delivery instructions for the parcel. This may include notes for fragile items, preferred delivery conditions, or specific handling requests. Example: "Handle with care"
 
 ### Example Request Body
 ```
