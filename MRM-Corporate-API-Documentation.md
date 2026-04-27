@@ -190,7 +190,7 @@ This endpoint is used to create batch bookings for shipments. It allows users to
 
    `booking_type (string, required)`: The type of booking. Example: "GENERAL"
 
-   `pcs (string, required)`: The number of pieces being shipped within the single parcel. Example: "1"
+   pcs (string, required): Total count of individual shipment pieces included in this booking. Each separately handled unit counts as one piece. Example: "1"
 
    `weight (string, required)`: The total weight of the shipment (in grams). Example: "250"
 
