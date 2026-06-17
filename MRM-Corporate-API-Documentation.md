@@ -451,3 +451,131 @@ This endpoint is designed to process load sheet data by accepting a POST request
 }
 ```
 ---
+## Packet Cancellation API  
+### Description:
+This API allows clients to cancel one or more shipments using their CN (Consignment Number).
+A shipment can only be cancelled if its current status is Pickup Request Not Sent. If the shipment has already been cancelled, the API will return a successful response. Shipments that are already live in the logistics workflow cannot be cancelled.
+### Endpoint
+**Method: POST**
+
+**URL:** `https://mrm.leopardscourier.com/api/client/shipments/cancel`
+### Request Headers
+| *Header*         | *Value*                      |
+|------------------|------------------------------|
+| Content-Type     | application/json             |
+| Authorization    | Bearer Token / API Key       |
+
+### Request Parameters
+| *Parameter*         | *Type*             | *Required*  | *Description*                      |
+|---------------------|--------------------|-------------|------------------------------------|
+| cn_numbers          | Array[String]      | Yes         | List of CN numbers to be cancelled |
+
+### Sample Request
+```
+{
+    "cn_numbers": [
+        "LE0060993619", 
+        "LE0060993620"
+    ]
+}
+```
+---
+### Business Rules:
+#### Cancellation Allowed
+If the shipment status is:
+* Pickup Request Not Sent
+
+The shipment will be marked as Cancelled.
+---
+#### Already Cancelled
+If the shipment status is:
+
+* Cancelled
+
+The API will return a successful response without making any changes.
+---
+#### Cancellation Not Allowed
+If the shipment status is any of the following (or any other live status):
+
+* Pickup Request Sent
+* Booked
+* In Transit
+* Arrived
+* On Route
+* Delivered
+
+The shipment cannot be cancelled.
+---
+### Success Response
+**HTTP Status**: `200 OK`
+
+### Sample Response
+```
+{ 
+    "success": true,
+    "data": [
+        {
+            "cn": "LE0060993619",
+            "status": "success",
+            "code": "SHIPMENT_CANCELLED",
+            "message": "Shipment cancelled successfully"
+        },
+        {
+            "cn": "LE0060993620",
+            "status": "failed",
+            "code": "SHIPMENT_ALREADY_LIVE",
+            "message": "Shipment is already live and cannot be cancelled"
+        } 
+    ]
+}
+```
+### Response Fields
+| Field           | Type      | Description                                              |
+|-----------------|-----------|----------------------------------------------------------|
+| success         | Boolean   | Indicates whether the request was processed successfully |
+| data            | Array     | List of cancellation results                             |
+| cn              | String    | Shipment CN number                                       |
+| status          | String    | success / failed                                         |
+| code            | String    | System response code                                     |
+| message         | String    | Human-readable response message                          |
+
+### Response Codes
+| Code                          |   Description                                         |
+|-------------------------------|-------------------------------------------------------|
+| SHIPMENT_CANCELLED            |  Shipment cancelled successfully                      |
+| SHIPMENT_ALREADY_CANCELLED    |  Shipment already cancelled                           |
+| SHIPMENT_ALREADY_LIVE         |  Shipment is already live and cannot be cancelled     |
+| INVALID_CN                    |  CN does not exist in the system                      |
+
+
+### Invalid CN Example
+```
+{
+    "success": true,
+    "data": [
+        {
+            "cn": "LE0000000000",
+            "status": "failed",
+            "code": "INVALID_CN",
+            "message": "Invalid CN number"
+        }
+    ]
+}
+```
+
+### Validation Errors
+
+*HTTP Status:* `422 Unprocessable Entity`
+
+#### Sample Response
+```
+{
+    "success": false,
+    "message": "Validation failed",
+    "errors": {
+        "cns": [
+            "The cns field is required."
+        ]
+    }
+}
+```
