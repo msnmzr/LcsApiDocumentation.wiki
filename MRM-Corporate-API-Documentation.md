@@ -479,21 +479,21 @@ A shipment can only be cancelled if its current status is Pickup Request Not Sen
     ]
 }
 ```
----
+
 ### Business Rules:
 #### Cancellation Allowed
 If the shipment status is:
 * Pickup Request Not Sent
 
 The shipment will be marked as Cancelled.
----
+
 #### Already Cancelled
 If the shipment status is:
 
 * Cancelled
 
 The API will return a successful response without making any changes.
----
+
 #### Cancellation Not Allowed
 If the shipment status is any of the following (or any other live status):
 
@@ -505,7 +505,7 @@ If the shipment status is any of the following (or any other live status):
 * Delivered
 
 The shipment cannot be cancelled.
----
+
 ### Success Response
 **HTTP Status**: `200 OK`
 
