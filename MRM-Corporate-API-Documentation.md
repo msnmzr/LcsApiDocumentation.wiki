@@ -10,6 +10,7 @@
 - [GET Track Booked Packet](#track-booked-packet)  
 - [POST Book Packet](#book-packets)  
 - [POST Generate Loadsheet](#generate-loadsheet)  
+- [POST Cancel Booked Packet](#cancel-booked-packet)  
 ---
 
 ## Shipment Types
@@ -451,7 +452,7 @@ This endpoint is designed to process load sheet data by accepting a POST request
 }
 ```
 ---
-## Packet Cancellation API  
+## Cancel Booked Packet  
 ### Description:
 This API allows clients to cancel one or more shipments using their CN (Consignment Number).
 A shipment can only be cancelled if its current status is Pickup Request Not Sent. If the shipment has already been cancelled, the API will return a successful response. Shipments that are already live in the logistics workflow cannot be cancelled.
