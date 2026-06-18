@@ -460,15 +460,15 @@ A shipment can only be cancelled if its current status is Pickup Request Not Sen
 
 **URL:** `https://mrm.leopardscourier.com/api/client/shipments/cancel`
 ### Request Headers
-| *Header*         | *Value*                      |
+| **Header**       | **Value**                    |
 |------------------|------------------------------|
 | Content-Type     | application/json             |
 | Authorization    | Bearer Token / API Key       |
 
 ### Request Parameters
-| *Parameter*         | *Type*             | *Required*  | *Description*                      |
-|---------------------|--------------------|-------------|------------------------------------|
-| cn_numbers          | Array[String]      | Yes         | List of CN numbers to be cancelled |
+| **Parameter**       | **Type**           | **Required** | **Description**                    |
+|---------------------|--------------------|--------------|------------------------------------|
+| cn_numbers          | Array[String]      | Yes          | List of CN numbers to be cancelled |
 
 ### Sample Request
 ```
@@ -479,32 +479,21 @@ A shipment can only be cancelled if its current status is Pickup Request Not Sen
     ]
 }
 ```
-
 ### Business Rules:
-#### Cancellation Allowed
-If the shipment status is:
-* Pickup Request Not Sent
++ #### Cancellation Allowed
+    If the shipment status is **Pickup Request Not Sent**, The shipment will be marked as Cancelled.
 
-The shipment will be marked as Cancelled.
++ #### Already Cancelled
+    If the shipment status is **Cancelled**, The API will return a successful response without making any changes.
 
-#### Already Cancelled
-If the shipment status is:
-
-* Cancelled
-
-The API will return a successful response without making any changes.
-
-#### Cancellation Not Allowed
-If the shipment status is any of the following (or any other live status):
-
-* Pickup Request Sent
-* Booked
-* In Transit
-* Arrived
-* On Route
-* Delivered
-
-The shipment cannot be cancelled.
++ #### Cancellation Not Allowed
+    The shipment cannot be cancelled. If the shipment status is any of the following (or any other live status):
+  * Pickup Request Sent
+  * Booked
+  * In Transit
+  * Arrived
+  * On Route
+  * Delivered
 
 ### Success Response
 **HTTP Status**: `200 OK`
