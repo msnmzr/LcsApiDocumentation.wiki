@@ -172,50 +172,42 @@ This endpoint allows users to track the status of a book packet using a unique i
 ## Book Packets
 ### Description:
 This endpoint is used to create batch bookings for shipments. It allows users to submit maximum 250 shipment bookings in a single API call, streamlining the booking process for logistics and shipping operations.
-### Request
-* **Method: POST**
-* **URL:** `https://mrm.leopardscourier.com/api/client/batch_booking_api`
-* **Request Body:** The request body must be a JSON object containing an array of packets. Each packet should include the following parameters:
-   
-   `reference_no (string, optional)`: A unique identifier for the booking. Example: "10DT0000001"
 
-   `customer_name (string, required)`: The receiver’s name for the shipment. Example: "TEST CUSTOMER - Mohsin"
+### Endpoint
+**Method: POST**
 
-   `product_name (string, optional)`: The name of the product being shipped. Example: "TEST PRODUCT"
+**URL:** `https://mrm.leopardscourier.com/api/client/batch_booking_api`
+### Request Headers
+| **Header**       | **Value**                    |
+|------------------|------------------------------|
+| Content-Type     | application/json             |
+| Authorization    | Bearer Token / API Key       |
 
-   `address (string, required)`: The receiver’s address where the shipment will be delivered. Example: "TEST ADDRESS"
+### Request Parameters
 
-   `dest_city_id (string, required)`: The identifier for the destination city. Example: "00592"
+| Parameter | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `reference_no` | string | No | A unique identifier for the booking. Example: `10DT0000001` |
+| `customer_name` | string | **Yes** | The receiver’s name for the shipment. Example: `TEST CUSTOMER` |
+| `product_name` | string | No | The name of the product being shipped. Example: `TEST PRODUCT` |
+| `address` | string | **Yes** | The receiver’s address where the shipment will be delivered. Example: `TEST ADDRESS` |
+| `dest_city_id` | string | **Yes** | The identifier for the destination city. Example: `00592` |
+| `origin_city_id` | string | **Yes** | The identifier for the origin station handling the shipment. Example: `00592` |
+| `booking_type` | string | **Yes** | The type of booking. Example: `GENERAL` |
+| `pcs` | string | **Yes** | Total count of individual shipment pieces included in this booking. Each separately handled unit counts as one piece. Example: `1` |
+| `weight` | string | **Yes** | The total weight of the shipment (in grams). Example: `250` |
+| `cell1` | string | **Yes** | The receiver’s primary contact cell number. Example: `03421234567` |
+| `email` | string | **Yes** | The receiver’s email address. Example: `test@gmail.com` |
+| `contact_no` | string | **Yes** | An alternate contact number for the receiver. Example: `03421234567` |
+| `insurance` | integer | No | Indicates whether insurance is included (0 for no, 1 for yes). Example: `0` |
+| `shipper_name` | string | **Yes** | The name of the shipper/sender. Example: `GERRYS INTERNATIONAL EXPRESS (PRIVATE) LIMITED` |
+| `shipper_phone` | string | **Yes** | The phone number of the shipper/sender. Example: `11445552266` |
+| `shipper_address` | string | **Yes** | The address of the shipper/sender. Example: `TESTING ADDRESS` |
+| `shipment_type_id` | string | **Yes** | The identifier for the type of shipment. Example: `1` |
+| `client_id` | string | **Yes** | The identifier for the client account. Example: `999998` |
+| `no_of_item` | integer | No | Number of individual items packed inside a single parcel. Example: `3` |
+| `special_instruction` | string | No | Additional handling or delivery instructions for the parcel. This may include notes for fragile items, preferred delivery conditions, or specific handling requests. Example: `Handle with care` |
 
-   `origin_city_id (string, required)`: The identifier for the origin station handling the shipment. Example: "00592"
-
-   `booking_type (string, required)`: The type of booking. Example: "GENERAL"
-
-   `pcs (string, required)`: Total count of individual shipment pieces included in this booking. Each separately handled unit counts as one piece. Example: "1"
-
-   `weight (string, required)`: The total weight of the shipment (in grams). Example: "250"
-
-   `cell1 (string, required)`: The receiver’s primary contact cell number. Example: "03422162944"
-
-   `email (string, required)`: The receiver’s email address. Example: "test@gmail.com"
-
-   `contact_no (string, required)`: An alternate contact number for the receiver. Example: "03422162944"
-
-   `insurance (integer, optional)`: Indicates whether insurance is included (0 for no, 1 for yes). Example: 0
-
-   `shipper_name (string, required)`: The name of the shipper/sender. Example: "GERRYS INTERNATIONAL EXPRESS (PRIVATE) LIMITED"
-
-   `shipper_phone (string, required)`: The phone number of the shipper/sender. Example: "11445552266"
-
-   `shipper_address (string, required)`: The address of the shipper/sender. Example: "TESTING ADDRESS"
-
-   `shipment_type_id (string, required)`: The identifier for the type of shipment. Example: "1"
-
-   `client_id (string, required)`: The identifier for the client account. Example: "999998"
-
-   `no_of_item (integer, optional)`: Number of individual items packed inside a single parcel. Example: "3"
-
-   `special_instruction (string, optional)`: Additional handling or delivery instructions for the parcel. This may include notes for fragile items, preferred delivery conditions, or specific handling requests. Example: "Handle with care"
 
 ### Example Request Body
 ```
