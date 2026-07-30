@@ -22,7 +22,12 @@
 | 3                | Overland                     |
 | 10               | Flyer                        |
 
-## Base URL  
+## Base URL
+### Staging URL:
+```
+http://mrmstaging.leopardscourier.com/api/client/
+```
+### Production URL:
 ```
 https://mrm.leopardscourier.com/api/client/
 ```
@@ -200,9 +205,6 @@ This endpoint is used to create batch bookings for shipments. It allows users to
 | `email` | string | **Yes** | The receiver’s email address. Example: `test@gmail.com` |
 | `contact_no` | string | **Yes** | An alternate contact number for the receiver. Example: `03421234567` |
 | `insurance` | integer | No | Indicates whether insurance is included (0 for no, 1 for yes). Example: `0` |
-| `shipper_name` | string | **Yes** | The name of the shipper/sender. Example: `GERRYS INTERNATIONAL EXPRESS (PRIVATE) LIMITED` |
-| `shipper_phone` | string | **Yes** | The phone number of the shipper/sender. Example: `11445552266` |
-| `shipper_address` | string | **Yes** | The address of the shipper/sender. Example: `TESTING ADDRESS` |
 | `shipment_type_id` | string | **Yes** | The identifier for the type of shipment. Example: `1` |
 | `client_id` | string | **Yes** | The identifier for the client account. Example: `999998` |
 | `no_of_item` | integer | No | Number of individual items packed inside a single parcel. Example: `3` |
@@ -228,9 +230,6 @@ This endpoint is used to create batch bookings for shipments. It allows users to
       "email": "ali1@gmail.com",
       "contact_no": "+923001111111",
       "insurance": 0,
-      "shipper_name": "Test ac num name ",
-      "shipper_phone": "061-111-775-533",
-      "shipper_address": "Karachi 0",
       "shipment_type_id": "1",
       "booking_date": "2026-12-27",
       "no_of_item": "1",
@@ -252,9 +251,6 @@ This endpoint is used to create batch bookings for shipments. It allows users to
       "email": "usman2@gmail.com",
       "contact_no": "+923002222222",
       "insurance": 0,
-      "shipper_name": "Test ac num name",
-      "shipper_phone": "061-111-775-533",
-      "shipper_address": "Karachi Pakistan",
       "shipment_type_id": "1",
       "booking_date": "2026-12-27",
       "no_of_item": "1",
@@ -276,9 +272,6 @@ This endpoint is used to create batch bookings for shipments. It allows users to
       "email": "hassan3@gmail.com",
       "contact_no": "+923003333333",
       "insurance": 0,
-      "shipper_name": "Test ac num name",
-      "shipper_phone": "061-111-775-533",
-      "shipper_address": "Karachi Pakistan",
       "shipment_type_id": "1",
       "booking_date": "2026-12-27",
       "no_of_item": "1",
@@ -299,9 +292,6 @@ This endpoint is used to create batch bookings for shipments. It allows users to
       "email": "ahmed4@gmail.com",
       "contact_no": "+923004444444",
       "insurance": 0,
-      "shipper_name": "Test ac num name",
-      "shipper_phone": "061-111-775-533",
-      "shipper_address": "Karachi Pakistan",
       "shipment_type_id": "1",
       "booking_date": "2026-12-27",
       "no_of_item": "1",
@@ -322,9 +312,6 @@ This endpoint is used to create batch bookings for shipments. It allows users to
       "email": "bilal5@gmail.com",
       "contact_no": "+923005555555",
       "insurance": 0,
-      "shipper_name": "Test ac num name",
-      "shipper_phone": "061-111-775-533",
-      "shipper_address": "Karachi Pakistan",
       "shipment_type_id": "1",
       "booking_date": "2026-12-27",
       "no_of_item": "1",
@@ -357,9 +344,6 @@ This endpoint is used to create batch bookings for shipments. It allows users to
       "contact_no": "03321212321",
       "cour_id": "1336",
       "insurance": 0,
-      "shipper_name": "GERRYS INTERNATIONAL EXPRESS (PRIVATE) LIMITED",
-      "shipper_phone": "11445552266",
-      "shipper_address": "GERRYS INTERNATIONAL address",
       "booking_date": "2025-03-13",
       "shipment_type_id": "1"
     },
@@ -380,9 +364,6 @@ This endpoint is used to create batch bookings for shipments. It allows users to
       "contact_no": "03321212321",
       "cour_id": "1336",
       "insurance": 0,
-      "shipper_name": "GERRYS INTERNATIONAL EXPRESS (PRIVATE) LIMITED",
-      "shipper_phone": "11445552266",
-      "shipper_address": "GERRYS INTERNATIONAL address",
       "booking_date": "2025-03-13",
       "shipment_type_id": "1"
     },
@@ -402,8 +383,6 @@ This endpoint is used to create batch bookings for shipments. It allows users to
       "email": "test@gmail.com",
       "contact_no": "03451234567",
       "insurance": 0,
-      "shipper_name": "ABC Shipper",
-      "shipper_phone": "03451234567",
       "shipment_type_id": "1"
     }
   ]
