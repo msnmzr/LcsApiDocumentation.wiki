@@ -87,7 +87,7 @@ We will post data in JSON format:
 | 8          | Second Attempt In Reverse Leg                         | RN2               |
 | 9          | Returned to Warehouse (Terminal Status)               | RW                |
 | 10         | Delivered to Warehouse (Terminal Status)              | DW                |
-| 11         | Returned to Shipper (Terminal Status)                 | RS                |
+| 11         | Returned to Shipper (Terminal Status)                 | DS                |
 | 12         | Delivered to Vendor (Terminal Status)                 | DR                |
 | 13         | Arrived At Station                                    | AR                |
 | 14         | Dispatched                                            | DP                |
